@@ -1,0 +1,22 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: Docker@2
+  inputs:
+    containerRegistry: 'ACR-ServiceConnection'
+    repository: 'backend'
+    command: 'buildAndPush'
+    Dockerfile: 'backend/Dockerfile'
+    tags: latest
+
+- task: Docker@2
+  inputs:
+    containerRegistry: 'ACR-ServiceConnection'
+    repository: 'frontend'
+    command: 'buildAndPush'
+    Dockerfile: 'frontend/Dockerfile'
+    tags: latest
